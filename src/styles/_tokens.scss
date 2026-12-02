@@ -1,0 +1,56 @@
+:root {
+  // Brand Palette — InsurTech / FinTech
+  --ac-navy-950: #071426;
+  --ac-navy-900: #0b1f3a;
+  --ac-navy-800: #132d52;
+  --ac-navy-700: #1d3f6e;
+
+  --ac-blue-600: #2563eb;
+  --ac-blue-700: #1d4ed8;
+  --ac-blue-500: #3b82f6;
+  --ac-blue-100: #dbeafe;
+  --ac-blue-50: #eff6ff;
+
+  // Neutrals
+  --ac-bg: #f8fafc;
+  --ac-surface: #ffffff;
+  --ac-surface-muted: #f1f5f9;
+  --ac-border: #e2e8f0;
+  --ac-border-strong: #cbd5e1;
+
+  --ac-text-primary: #0f172a;
+  --ac-text-secondary: #475569;
+  --ac-text-muted: #64748b;
+
+  // Semantic Status
+  --ac-success: #16a34a;
+  --ac-success-bg: #dcfce7;
+  --ac-success-border: #bbf7d0;
+
+  --ac-warning: #d97706;
+  --ac-warning-bg: #fef3c7;
+  --ac-warning-border: #fde68a;
+
+  --ac-danger: #dc2626;
+  --ac-danger-bg: #fee2e2;
+  --ac-danger-border: #fecaca;
+
+  --ac-info: #0284c7;
+  --ac-info-bg: #e0f2fe;
+
+  // Elevation & Radius
+  --ac-radius-sm: 6px;
+  --ac-radius-md: 10px;
+  --ac-radius-lg: 14px;
+  --ac-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ac-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ac-shadow-md: 0 8px 24px -6px rgba(11, 31, 58, 0.1), 0 2px 6px rgba(15, 23, 42, 0.04);
+
+  // Typography
+  --ac-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ac-font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+
+  // Layout
+  --ac-sidebar-width: 264px;
+  --ac-topbar-height: 64px;
+}

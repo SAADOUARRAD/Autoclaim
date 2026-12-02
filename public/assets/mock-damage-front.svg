@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <rect width="400" height="240" rx="12" fill="#0B1F3A"/>
+  <rect x="24" y="24" width="352" height="192" rx="8" fill="#132D52" stroke="#2563EB" stroke-opacity="0.35"/>
+  <path d="M90 155 C105 112 145 96 205 96 L268 96 C302 96 322 118 326 146 L326 168 L74 168 L74 155 Z" fill="#1E3A5F" stroke="#93C5FD" stroke-width="2"/>
+  <circle cx="132" cy="170" r="22" fill="#0F172A" stroke="#CBD5E1" stroke-width="4"/>
+  <circle cx="272" cy="170" r="22" fill="#0F172A" stroke="#CBD5E1" stroke-width="4"/>
+  <circle cx="296" cy="126" r="20" fill="#DC2626" fill-opacity="0.28" stroke="#EF4444" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="24" y="48" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="13" font-weight="600">Impact Avant / Aile Droite — Preuve Photo</text>
+</svg>
