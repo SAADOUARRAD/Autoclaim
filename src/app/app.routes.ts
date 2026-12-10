@@ -113,7 +113,9 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         data: { roles: ['INSURED'], breadcrumb: 'Assistant Contrat RAG' },
         loadComponent: () =>
-          import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+          import('./features/assistant/rag-assistant.component').then(
+            (m) => m.RagAssistantComponent
+          ),
       },
 
       // Gestionnaire
@@ -154,7 +156,7 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         data: { roles: ['MANAGER'], breadcrumb: 'Alertes de fraude' },
         loadComponent: () =>
-          import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+          import('./features/fraud/fraud-alerts.component').then((m) => m.FraudAlertsComponent),
       },
 
       // Expert
@@ -174,7 +176,7 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         data: { roles: ['GARAGE'], breadcrumb: 'Ordres de réparation' },
         loadComponent: () =>
-          import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+          import('./features/garage/garage-orders.component').then((m) => m.GarageOrdersComponent),
       },
 
       // Administrateur
@@ -186,25 +188,33 @@ export const routes: Routes = [
           {
             path: 'tableau-de-bord',
             loadComponent: () =>
-              import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+              import('./features/administration/admin-dashboard.component').then(
+                (m) => m.AdminDashboardComponent
+              ),
             data: { breadcrumb: 'Statistiques globales' },
           },
           {
             path: 'utilisateurs',
             loadComponent: () =>
-              import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+              import('./features/administration/admin-users.component').then(
+                (m) => m.AdminUsersComponent
+              ),
             data: { breadcrumb: 'Utilisateurs & Rôles' },
           },
           {
             path: 'documents',
             loadComponent: () =>
-              import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+              import('./features/administration/admin-documents.component').then(
+                (m) => m.AdminDocumentsComponent
+              ),
             data: { breadcrumb: 'Documents & RAG' },
           },
           {
             path: 'audit',
             loadComponent: () =>
-              import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+              import('./features/administration/admin-audit.component').then(
+                (m) => m.AdminAuditComponent
+              ),
             data: { breadcrumb: 'Journal d\'audit' },
           },
         ],
