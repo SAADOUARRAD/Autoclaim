@@ -24,7 +24,9 @@ export const routes: Routes = [
       {
         path: 'constat/:token',
         loadComponent: () =>
-          import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+          import('./features/third-party/third-party-report.component').then(
+            (m) => m.ThirdPartyReportComponent
+          ),
         data: { breadcrumb: 'Constat public Conducteur B' },
       },
       {
@@ -66,25 +68,33 @@ export const routes: Routes = [
           {
             path: 'tableau-de-bord',
             loadComponent: () =>
-              import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+              import('./features/insured/insured-dashboard.component').then(
+                (m) => m.InsuredDashboardComponent
+              ),
             data: { breadcrumb: 'Tableau de bord' },
           },
           {
             path: 'vehicules-contrats',
             loadComponent: () =>
-              import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+              import('./features/insured/insured-vehicles.component').then(
+                (m) => m.InsuredVehiclesComponent
+              ),
             data: { breadcrumb: 'Véhicules & Contrats' },
           },
           {
             path: 'declarer',
             loadComponent: () =>
-              import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+              import('./features/insured/claim-declare.component').then(
+                (m) => m.ClaimDeclareComponent
+              ),
             data: { breadcrumb: 'Déclarer un sinistre' },
           },
           {
             path: 'sinistres',
             loadComponent: () =>
-              import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+              import('./features/insured/insured-claims.component').then(
+                (m) => m.InsuredClaimsComponent
+              ),
             data: { breadcrumb: 'Mes sinistres' },
           },
         ],
@@ -94,7 +104,9 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         data: { roles: ['INSURED'], breadcrumb: 'Constat amiable numérique' },
         loadComponent: () =>
-          import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+          import('./features/accident-report/accident-report-wizard.component').then(
+            (m) => m.AccidentReportWizardComponent
+          ),
       },
       {
         path: 'assistant-rag',
@@ -113,13 +125,17 @@ export const routes: Routes = [
           {
             path: 'tableau-de-bord',
             loadComponent: () =>
-              import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+              import('./features/manager/manager-dashboard.component').then(
+                (m) => m.ManagerDashboardComponent
+              ),
             data: { breadcrumb: 'Tableau de bord' },
           },
           {
             path: 'sinistres',
             loadComponent: () =>
-              import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+              import('./features/manager/manager-claims-list.component').then(
+                (m) => m.ManagerClaimsListComponent
+              ),
             data: { breadcrumb: 'Dossiers sinistres' },
           },
         ],
@@ -129,7 +145,9 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         data: { roles: ['INSURED', 'MANAGER', 'EXPERT'], breadcrumb: 'Détail sinistre' },
         loadComponent: () =>
-          import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+          import('./features/claims/claim-detail.component').then(
+            (m) => m.ClaimDetailComponent
+          ),
       },
       {
         path: 'fraude',
@@ -145,7 +163,9 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         data: { roles: ['EXPERT'], breadcrumb: 'Espace Expert' },
         loadComponent: () =>
-          import('./shared/components/role-landing.component').then((m) => m.RoleLandingComponent),
+          import('./features/expert/expert-dashboard.component').then(
+            (m) => m.ExpertDashboardComponent
+          ),
       },
 
       // Garagiste
