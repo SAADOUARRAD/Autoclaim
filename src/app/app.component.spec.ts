@@ -1,10 +1,12 @@
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AppComponent } from './app.component';
 import { appConfig } from './app.config';
 import { AuthService } from './core/auth/auth.service';
 import { AccidentReportApiService } from './core/services/accident-report-api.service';
 import { ClaimApiService } from './core/services/claim-api.service';
+import { LoginComponent } from './features/authentication/login.component';
 
 describe('AutoClaim Application & Services', () => {
   beforeEach(async () => {
@@ -15,9 +17,19 @@ describe('AutoClaim Application & Services', () => {
     }).compileComponents();
   });
 
-  it('crée le composant racine AppComponent', () => {
+  it('crée le composant racine AppComponent et affiche la page de connexion', async () => {
     const fixture = TestBed.createComponent(AppComponent);
-    expect(fixture.componentInstance).toBeTruthy();
+    const router = TestBed.inject(Router);
+    await router.navigate(['/connexion']);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Connexion à votre espace');
+
+    const loginFixture = TestBed.createComponent(LoginComponent);
+    loginFixture.detectChanges();
+    expect((loginFixture.nativeElement as HTMLElement).textContent).toContain('AutoClaim');
   });
 
   it('authentifie un assuré en mode démo et résout sa route par défaut', async () => {
