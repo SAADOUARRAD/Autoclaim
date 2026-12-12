@@ -1,12 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import {
-  ActivatedRoute,
+  ActivatedRouteSnapshot,
   NavigationEnd,
   Router,
   RouterLink,
   RouterLinkActive,
   RouterOutlet,
 } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { LucideAngularModule } from 'lucide-angular';
 import { AuthService } from '../../core/auth/auth.service';
@@ -603,7 +604,6 @@ export class MainLayoutComponent {
   readonly auth = inject(AuthService);
   readonly notifications = inject(NotificationService);
   private readonly router = inject(Router);
-  private readonly activatedRoute = inject(ActivatedRoute);
 
   readonly mobileMenuOpen = signal(false);
   readonly notifOpen = signal(false);
@@ -639,7 +639,10 @@ export class MainLayoutComponent {
   constructor() {
     this.updateBreadcrumbs();
     this.router.events
-      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .pipe(
+        filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+        takeUntilDestroyed()
+      )
       .subscribe(() => {
         this.notifOpen.set(false);
         this.updateBreadcrumbs();
@@ -663,18 +666,19 @@ export class MainLayoutComponent {
 
   private updateBreadcrumbs(): void {
     const crumbs: BreadcrumbItem[] = [];
-    let current: ActivatedRoute | null = this.activatedRoute.root;
+    let current: ActivatedRouteSnapshot | undefined = this.router.routerState.snapshot?.root;
     let url = '';
 
     while (current) {
-      const children: ActivatedRoute[] = current.children;
+      const children: ActivatedRouteSnapshot[] = current.children ?? [];
       if (children.length === 0) break;
-      const child: ActivatedRoute = children[0];
-      const segment = child.snapshot.url.map((s) => s.path).join('/');
+      const child: ActivatedRouteSnapshot | undefined = children[0];
+      if (!child) break;
+      const segment = (child.url ?? []).map((s) => s.path).join('/');
       if (segment) {
         url += `/${segment}`;
       }
-      const label = child.snapshot.data?.['breadcrumb'] as string | undefined;
+      const label = child.data?.['breadcrumb'] as string | undefined;
       if (label && !crumbs.some((c) => c.label === label)) {
         crumbs.push({ label, url: url || '/' });
       }
